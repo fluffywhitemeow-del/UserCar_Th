@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Used Car Showroom</title>
+  <style>
+    :root{
+      --bg:#f6f6f3;
+      --bg-soft:#fbfbf8;
+      --card:#ffffff;
+      --text:#151515;
+      --muted:#6f6f69;
+      --line:#e8e8e2;
+      --black:#111111;
+      --shadow:0 10px 30px rgba(0,0,0,.06);
+      --shadow-hover:0 18px 40px rgba(0,0,0,.10);
+
+      --green:#16a34a;
+      --green-bg:#ecfdf3;
+      --green-line:#bbf7d0;
+
+      --red:#dc2626;
+      --red-bg:#fef2f2;
+      --red-line:#fecaca;
+
+      --amber:#d97706;
+      --amber-bg:#fffbeb;
+      --amber-line:#fde68a;
+
+      --blue:#2563eb;
+      --blue-bg:#eff6ff;
+      --blue-line:#bfdbfe;
+
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --radius-sm:12px;
+      --max:1320px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Inter, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    html{ scroll-behavior:smooth; }
+
+    body{
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.7), transparent 35%),
+        linear-gradient(180deg, #fafaf8 0%, #f6f6f3 100%);
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    img{ display:block; max-width:100%; }
+    button, input, select, textarea{ font:inherit; }
+    a{ color:inherit; text-decoration:none; }
+
+    .container{
+      width:min(var(--max), 92%);
+      margin:0 auto;
+    }
+
+    .hidden{ display:none !important; }
+
+    /* ================= TOPBAR ================= */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:90;
+      backdrop-filter: blur(14px);
+      background:rgba(246,246,243,.84);
+      border-bottom:1px solid rgba(232,232,226,.9);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand-logo{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, #111, #444);
+      color:#fff;
+      font-weight:900;
+      box-shadow:var(--shadow);
+      letter-spacing:.05em;
+    }
+
+    .brand-text h1{
+      font-size:1.08rem;
+      line-height:1.1;
+    }
+
+    .brand-text p{
+      font-size:.88rem;
+      color:var(--muted);
+      margin-top:3px;
+    }
+
+    .nav-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .chip-btn{
+      border:none;
+      background:#fff;
+      border:1px solid var(--line);
+      color:#111;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      transition:.2s ease;
+    }
+
+    .chip-btn:hover{
+      transform:translateY(-1px);
+      box-shadow:var(--shadow-hover);
+    }
+
+    /* ================= HERO ================= */
+    .hero{
+      padding:34px 0 18px;
+    }
+
+    .hero-card{
+      border:1px solid var(--line);
+      border-radius:34px;
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(251,251,248,.96));
+      box-shadow:var(--shadow);
+      padding:34px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      right:-80px;
+      top:-80px;
+      width:250px;
+      height:250px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(17,17,17,.08), transparent 65%);
+      pointer-events:none;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.35fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .hero h2{
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.06;
+      letter-spacing:-.03em;
+      margin-bottom:14px;
+    }
+
+    .hero p{
+      color:var(--muted);
+      line-height:1.8;
+      max-width:760px;
+      font-size:1rem;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:26px;
+    }
+
+    .stat{
+      background:var(--bg-soft);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px;
+      min-height:110px;
+    }
+
+    .stat .num{
+      font-size:1.75rem;
+      font-weight:900;
+      margin-bottom:6px;
+      letter-spacing:-.02em;
+    }
+
+    .stat .label{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.55;
+    }
+
+    .hero-side{
+      background:#111;
+      color:#fff;
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      justify-content:space-between;
+    }
+
+    .hero-side h3{
+      font-size:1.35rem;
+      margin-bottom:8px;
+    }
+
+    .hero-side p{
+      color:rgba(255,255,255,.76);
+      max-width:none;
+      font-size:.98rem;
+    }
+
+    .hero-side ul{
+      list-style:none;
+      display:grid;
+      gap:12px;
+    }
+
+    .hero-side li{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:12px 14px;
+      line-height:1.6;
+    }
+
+    /* ================= CONTACT BAR ================= */
+    .contact-strip{
+      padding:8px 0 14px;
+    }
+
+    .contact-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:16px;
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:16px;
+      align-items:center;
+    }
+
+    .contact-main h3{
+      font-size:1.15rem;
+      margin-bottom:6px;
+    }
+
+    .contact-main p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .contact-actions{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      border-radius:16px;
+      padding:13px 18px;
+      cursor:pointer;
+      transition:.22s ease;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .btn-black{
+      background:#111;
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-black:hover{
+      transform:translateY(-1px);
+      box-shadow:var(--shadow-hover);
+    }
+
+    .btn-white{
+      background:#fff;
+      color:#111;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .btn-white:hover{
+      transform:translateY(-1px);
+      box-shadow:var(--shadow-hover);
+    }
+
+    .btn-soft{
+      background:var(--bg-soft);
+      border:1px solid var(--line);
+      color:#111;
+      box-shadow:none;
+    }
+
+    .btn-danger{
+      background:#fff;
+      color:var(--red);
+      border:1px solid var(--red-line);
+      box-shadow:var(--shadow);
+    }
+
+    /* ================= FILTER ================= */
+    .control-wrap{
+      padding:8px 0 10px;
+    }
+
+    .control-bar{
+      display:grid;
+      grid-template-columns:1.2fr repeat(5, .85fr);
+      gap:14px;
+      background:rgba(255,255,255,.95);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .field label{
+      font-size:.84rem;
+      color:var(--muted);
+      font-weight:700;
+      padding-left:4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      border-radius:16px;
+      padding:14px;
+      outline:none;
+      transition:.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus{
+      border-color:#111;
+      box-shadow:0 0 0 4px rgba(17,17,17,.06);
+    }
+
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:18px 2px 12px;
+    }
+
+    .toolbar-left, .toolbar-right{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .pill{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 14px;
+      box-shadow:var(--shadow);
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    /* ================= SECTION HEAD ================= */
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+      margin:18px 0;
+      flex-wrap:wrap;
+    }
+
+    .section-head h3{
+      font-size:1.5rem;
+      letter-spacing:-.02em;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      margin-top:6px;
+      line-height:1.7;
+    }
+
+    /* ================= GRID ================= */
+    .car-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(315px, 1fr));
+      gap:22px;
+      padding-bottom:28px;
+    }
+
+    .car-card{
+      background:rgba(255,255,255,.98);
+      border:1px solid var(--line);
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.25s ease;
+      display:flex;
+      flex-direction:column;
+      min-height:100%;
+    }
+
+    .car-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow-hover);
+    }
+
+    .car-media{
+      position:relative;
+      aspect-ratio:16/10;
+      background:#eee;
+      overflow:hidden;
+    }
+
+    .car-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .35s ease;
+    }
+
+    .car-card:hover .car-media img{
+      transform:scale(1.03);
+    }
+
+    .tag-row{
+      position:absolute;
+      left:16px;
+      right:16px;
+      top:16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      pointer-events:none;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:.82rem;
+      font-weight:900;
+      backdrop-filter:blur(8px);
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:0 6px 20px rgba(0,0,0,.08);
+      color:#111;
+    }
+
+    .tag-status.available{ color:var(--red); background:rgba(254,242,242,.95); border-color:var(--red-line); }
+    .tag-status.sold{ color:var(--green); background:rgba(236,253,243,.95); border-color:var(--green-line); }
+    .tag-status.reserved{ color:var(--amber); background:rgba(255,251,235,.95); border-color:var(--amber-line); }
+    .tag-status.new{ color:var(--blue); background:rgba(239,246,255,.95); border-color:var(--blue-line); }
+
+    .car-body{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      flex:1;
+    }
+
+    .car-title-wrap{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .car-title{
+      font-size:1.18rem;
+      font-weight:900;
+      line-height:1.35;
+      letter-spacing:-.01em;
+    }
+
+    .car-sub{
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:5px;
+      line-height:1.55;
+    }
+
+    .car-price{
+      font-size:1.42rem;
+      font-weight:900;
+      white-space:nowrap;
+      letter-spacing:-.02em;
+    }
+
+    .spec-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+
+    .spec{
+      background:var(--bg-soft);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+    }
+
+    .spec .k{
+      color:var(--muted);
+      font-size:.78rem;
+      margin-bottom:4px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .spec .v{
+      font-weight:800;
+      font-size:.95rem;
+      line-height:1.4;
+    }
+
+    .feature-list{
+      background:var(--bg-soft);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px 14px 14px 18px;
+    }
+
+    .feature-list h4{
+      font-size:.98rem;
+      margin-bottom:10px;
+    }
+
+    .feature-list ul{
+      padding-left:18px;
+      display:grid;
+      gap:8px;
+      color:#444;
+      line-height:1.55;
+      font-size:.94rem;
+    }
+
+    .status-panel{
+      border-radius:18px;
+      padding:14px;
+      font-weight:900;
+      text-align:center;
+      border:1px dashed var(--line);
+      background:#fafaf7;
+      min-height:52px;
+      display:grid;
+      place-items:center;
+    }
+
+    .status-panel.available{
+      color:var(--red);
+      background:var(--red-bg);
+      border:1px solid var(--red-line);
+    }
+    .status-panel.sold{
+      color:var(--green);
+      background:var(--green-bg);
+      border:1px solid var(--green-line);
+    }
+    .status-panel.reserved{
+      color:var(--amber);
+      background:var(--amber-bg);
+      border:1px solid var(--amber-line);
+    }
+    .status-panel.new{
+      color:var(--blue);
+      background:var(--blue-bg);
+      border:1px solid var(--blue-line);
+    }
+
+    .car-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:auto;
+    }
+
+    .empty-state{
+      display:none;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:34px;
+      text-align:center;
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:36px;
+    }
+
+    .empty-state.show{ display:block; }
+
+    /* ================= DASHBOARD ================= */
+    .dashboard{
+      padding:8px 0 18px;
+    }
+
+    .dash-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+
+    .dash-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    .dash-card h4{
+      font-size:.95rem;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .dash-card .value{
+      font-size:1.6rem;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    /* ================= ADMIN ================= */
+    .admin-section{
+      padding:10px 0 60px;
+    }
+
+    .admin-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(252,252,248,.97));
+      border:1px solid var(--line);
+      border-radius:34px;
+      box-shadow:var(--shadow);
+      padding:24px;
+    }
+
+    .admin-head{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .admin-head h3{
+      font-size:1.45rem;
+    }
+
+    .admin-head p{
+      color:var(--muted);
+      line-height:1.8;
+      margin-top:8px;
+      max-width:860px;
+    }
+
+    .admin-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .admin-grid .field.full{ grid-column:1/-1; }
+    textarea{ min-height:110px; resize:vertical; }
+
+    .form-actions{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .small-note{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.8;
+      margin-top:12px;
+    }
+
+    /* ================= SETTINGS ================= */
+    .settings-wrap{
+      padding:0 0 18px;
+    }
+
+    .settings-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .settings-head{
+      margin-bottom:16px;
+    }
+
+    .settings-head h3{
+      font-size:1.35rem;
+    }
+
+    .settings-head p{
+      color:var(--muted);
+      margin-top:8px;
+      line-height:1.75;
+    }
+
+    .settings-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    /* ================= TABLE ================= */
+    .inventory-wrap{
+      padding:0 0 40px;
+    }
+
+    .inventory-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .inventory-head{
+      padding:20px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .inventory-head h3{
+      font-size:1.35rem;
+    }
+
+    .inventory-head p{
+      color:var(--muted);
+      line-height:1.7;
+      margin-top:8px;
+    }
+
+    .table-wrap{
+      overflow:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:1100px;
+    }
+
+    th, td{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+      vertical-align:top;
+      font-size:.95rem;
+    }
+
+    th{
+      background:#fafaf7;
+      color:#444;
+      font-size:.86rem;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .table-car{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      min-width:240px;
+    }
+
+    .table-car img{
+      width:72px;
+      height:52px;
+      object-fit:cover;
+      border-radius:12px;
+      border:1px solid var(--line);
+    }
+
+    .table-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    /* ================= MODAL ================= */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.46);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:100;
+    }
+
+    .modal.show{ display:flex; }
+
+    .modal-card{
+      width:min(1120px, 100%);
+      max-height:92vh;
+      overflow:auto;
+      background:#fff;
+      border-radius:32px;
+      box-shadow:0 30px 80px rgba(0,0,0,.18);
+      border:1px solid var(--line);
+      position:relative;
+    }
+
+    .modal-close{
+      position:sticky;
+      top:16px;
+      float:right;
+      margin:16px 16px 0 0;
+      z-index:2;
+      border:none;
+      background:#111;
+      color:#fff;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+    }
+
+    .modal-inner{ padding:18px 18px 24px; }
+
+    .modal-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .gallery{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .gallery-main{
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:#efefea;
+      aspect-ratio:16/10;
+    }
+
+    .gallery-main img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .gallery-thumbs{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:10px;
+    }
+
+    .gallery-thumb{
+      border-radius:14px;
+      overflow:hidden;
+      border:2px solid transparent;
+      cursor:pointer;
+      aspect-ratio:16/10;
+      background:#eee;
+    }
+
+    .gallery-thumb.active{
+      border-color:#111;
+    }
+
+    .gallery-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .modal-side{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .modal-title{
+      font-size:1.95rem;
+      line-height:1.15;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .modal-price{
+      font-size:1.6rem;
+      font-weight:900;
+      margin-top:8px;
+    }
+
+    .modal-desc{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:.98rem;
+    }
+
+    .modal-specs{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+
+    .modal-features{
+      background:var(--bg-soft);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px 18px;
+    }
+
+    .modal-features h4{
+      margin-bottom:10px;
+    }
+
+    .modal-features ul{
+      padding-left:18px;
+      display:grid;
+      gap:8px;
+      line-height:1.6;
+      color:#444;
+    }
+
+    .modal-footer{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer{
+      padding:0 0 40px;
+    }
+
+    .footer-card{
+      background:#111;
+      color:#fff;
+      border-radius:28px;
+      padding:24px;
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .footer-card p{
+      color:rgba(255,255,255,.75);
+      line-height:1.7;
+      max-width:860px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width:1180px){
+      .hero-grid,
+      .contact-card,
+      .modal-grid{
+        grid-template-columns:1fr;
+      }
+
+      .control-bar{
+        grid-template-columns:1fr 1fr 1fr;
+      }
+
+      .dash-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:860px){
+      .hero-card{ padding:24px; }
+      .hero-stats{ grid-template-columns:repeat(2,1fr); }
+      .control-bar{ grid-template-columns:1fr; }
+      .admin-grid, .settings-grid{ grid-template-columns:1fr; }
+      .car-actions{ grid-template-columns:1fr; }
+      .car-title-wrap{ flex-direction:column; }
+      .dash-grid{ grid-template-columns:1fr; }
+      .modal-specs{ grid-template-columns:1fr; }
+      .gallery-thumbs{ grid-template-columns:repeat(2, 1fr); }
+    }
+
+    @media (max-width:620px){
+      .topbar-inner{ align-items:flex-start; }
+      .hero-stats{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo">UC</div>
+        <div class="brand-text">
+          <h1 id="storeNameText">Used Car Premium Showroom</h1>
+          <p id="storeTaglineText">เว็บขายรถมือสองสไตล์มินิมอล พร้อมเช็คสถานะรถทุกคัน</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="chip-btn" id="goCarsBtn">ดูรถทั้งหมด</button>
+        <button class="chip-btn" id="goAdminBtn">เพิ่มรถ / หลังบ้าน</button>
+        <button class="chip-btn" id="goInventoryBtn">ตารางสต๊อก</button>
+        <button class="chip-btn" id="exportBtn">Export JSON</button>
+        <label class="chip-btn" for="importFileInput" style="cursor:pointer;">Import JSON</label>
+        <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <h2 id="heroTitle">เต็นท์รถมือสองพรีเมียม<br>ลงรายละเอียดครบ เช็คสถานะรถได้ทุกคัน</h2>
+            <p id="heroDesc">
+              ใช้เป็นเว็บขายรถมือสองของร้านได้เลย มีระบบแสดงรายการรถ, ค้นหา, กรอง,
+              ดูรายละเอียด, เพิ่มรถ, แก้ไขรถ, ลบรถ, เช็คสถานะขาย, ป้ายเข้าใหม่/จองแล้ว/ขายแล้ว,
+              และเก็บข้อมูลในเครื่องอัตโนมัติ เหมาะสำหรับทำต่อเป็นเว็บไซต์ร้านจริงหรือใช้เป็นหลังบ้านเบื้องต้น
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="num" id="statTotal">0</div>
+                <div class="label">จำนวนรถทั้งหมดในระบบ</div>
+              </div>
+              <div class="stat">
+                <div class="num" id="statAvailable">0</div>
+                <div class="label">รถยังไม่ขาย</div>
+              </div>
+              <div class="stat">
+                <div class="num" id="statSold">0</div>
+                <div class="label">รถขายแล้ว</div>
+              </div>
+              <div class="stat">
+                <div class="num" id="statReserved">0</div>
+                <div class="label">รถจองแล้ว / เข้าใหม่</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <div>
+              <h3>ระบบที่มีในเวอร์ชันนี้</h3>
+              <p>
+                ใช้ได้ทั้งเป็นหน้าโชว์รถและเป็นหน้าเพิ่ม/จัดการข้อมูลรถในไฟล์เดียว
+                เหมาะสำหรับเอาไปต่อยอดเป็นเว็บเต็นท์รถจริงของคุณ
+              </p>
+            </div>
+
+            <ul>
+              <li>✓ เช็คสถานะรถแต่ละคันได้ทันที</li>
+              <li>✓ มีหลายรูปต่อคัน + modal รายละเอียด</li>
+              <li>✓ เพิ่ม/แก้ไข/ลบ/คัดลอกรถได้</li>
+              <li>✓ ปุ่มโทร / LINE / Facebook / แผนที่ร้าน</li>
+              <li>✓ Export / Import ข้อมูลรถเป็น JSON ได้</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT STRIP ================= -->
+  <section class="contact-strip">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-main">
+          <h3 id="contactTitle">ติดต่อโชว์รูม / เต็นท์รถ</h3>
+          <p id="contactDesc">
+            เปลี่ยนข้อมูลร้าน เบอร์โทร ลิงก์ LINE, Facebook และแผนที่ได้จากส่วน “ตั้งค่าร้าน” ด้านล่าง
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a id="contactPhoneBtn" class="btn btn-black" href="tel:0842419507">โทรสอบถาม</a>
+          <a id="contactLineBtn" class="btn btn-white" href="https://line.me/" target="_blank">LINE</a>
+          <a id="contactFacebookBtn" class="btn btn-white" href="https://facebook.com/" target="_blank">Facebook</a>
+          <a id="contactMapBtn" class="btn btn-white" href="https://maps.google.com/" target="_blank">แผนที่ร้าน</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FILTER ================= -->
+  <section class="control-wrap" id="carsSection">
+    <div class="container">
+      <div class="control-bar">
+        <div class="field">
+          <label for="searchInput">ค้นหารถ</label>
+          <input id="searchInput" type="text" placeholder="เช่น BMW, CR-V, 530e, ดีเซล, สีดำ, ทะเบียน..." />
+        </div>
+
+        <div class="field">
+          <label for="statusFilter">สถานะ</label>
+          <select id="statusFilter">
+            <option value="all">ทั้งหมด</option>
+            <option value="available">ยังไม่ขาย</option>
+            <option value="sold">ขายแล้ว</option>
+            <option value="reserved">จองแล้ว</option>
+            <option value="new">เข้าใหม่</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="brandFilter">ยี่ห้อ</label>
+          <select id="brandFilter">
+            <option value="all">ทุกยี่ห้อ</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="priceSort">เรียงราคา</label>
+          <select id="priceSort">
+            <option value="default">ค่าเริ่มต้น</option>
+            <option value="asc">น้อย → มาก</option>
+            <option value="desc">มาก → น้อย</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="yearSort">เรียงปี</label>
+          <select id="yearSort">
+            <option value="default">ค่าเริ่มต้น</option>
+            <option value="desc">ใหม่ → เก่า</option>
+            <option value="asc">เก่า → ใหม่</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mileageSort">เรียงไมล์</label>
+          <select id="mileageSort">
+            <option value="default">ค่าเริ่มต้น</option>
+            <option value="asc">น้อย → มาก</option>
+            <option value="desc">มาก → น้อย</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="pill" id="resultCount">พบรถ 0 คัน</div>
+          <div class="pill" id="lastUpdate">อัปเดตล่าสุดในเครื่อง</div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="btn btn-white" id="clearFilterBtn">ล้างตัวกรอง</button>
+          <button class="btn btn-black" id="addCarQuickBtn">+ เพิ่มรถใหม่</button>
+          <button class="btn btn-white" id="resetDemoBtn">โหลดข้อมูลตัวอย่าง</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h3>รายการรถทั้งหมด</h3>
+          <p>กดเช็คสถานะรถ, ดูรายละเอียด, สลับสถานะ, แก้ไข, คัดลอก หรือลบรถได้จากแต่ละการ์ด</p>
+        </div>
+      </div>
+
+      <div class="car-grid" id="carGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        ไม่พบรถที่ตรงกับเงื่อนไขการค้นหา / ตัวกรองในตอนนี้<br>
+        ลองล้างตัวกรอง หรือเพิ่มรถใหม่ด้านล่างได้เลย
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="dashboard">
+    <div class="container">
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h4>มูลค่ารถรวมทั้งหมด</h4>
+          <div class="value" id="dashTotalValue">0 บาท</div>
+        </div>
+        <div class="dash-card">
+          <h4>ราคาเฉลี่ยต่อคัน</h4>
+          <div class="value" id="dashAvgPrice">0 บาท</div>
+        </div>
+        <div class="dash-card">
+          <h4>รถแพงสุดในระบบ</h4>
+          <div class="value" id="dashMaxPrice">0 บาท</div>
+        </div>
+        <div class="dash-card">
+          <h4>รถถูกสุดในระบบ</h4>
+          <div class="value" id="dashMinPrice">0 บาท</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORE SETTINGS ================= -->
+  <section class="settings-wrap">
+    <div class="container">
+      <div class="settings-card">
+        <div class="settings-head">
+          <h3>ตั้งค่าร้าน / ข้อมูลติดต่อ</h3>
+          <p>
+            ส่วนนี้ใช้แก้ชื่อร้าน โลโก้ตัวอักษร สโลแกน ข้อความหน้าแรก เบอร์โทร LINE Facebook และลิงก์แผนที่ร้าน
+            เมื่อกดบันทึกแล้ว หน้าเว็บส่วนหัวและปุ่มติดต่อจะอัปเดตทันที
+          </p>
+        </div>
+
+        <form id="storeForm">
+          <div class="settings-grid">
+            <div class="field">
+              <label for="storeName">ชื่อร้าน / ชื่อเต็นท์รถ</label>
+              <input id="storeName" type="text" placeholder="เช่น NIN USED CARS" />
+            </div>
+
+            <div class="field">
+              <label for="storeLogoText">ตัวอักษรโลโก้</label>
+              <input id="storeLogoText" type="text" placeholder="เช่น UC / NC / BMW" maxlength="4" />
+            </div>
+
+            <div class="field full">
+              <label for="storeTagline">สโลแกนร้าน / ข้อความใต้ชื่อร้าน</label>
+              <input id="storeTagline" type="text" placeholder="เช่น รถสวย คัดเกรด พร้อมดูแลทุกคัน" />
+            </div>
+
+            <div class="field full">
+              <label for="heroTitleInput">หัวข้อใหญ่หน้าแรก</label>
+              <input id="heroTitleInput" type="text" placeholder="เช่น รถมือสองคุณภาพ พร้อมเช็คสถานะได้ทุกคัน" />
+            </div>
+
+            <div class="field full">
+              <label for="heroDescInput">คำอธิบายหน้าแรก</label>
+              <textarea id="heroDescInput" placeholder="อธิบายจุดเด่นของร้านหรือเว็บไซต์"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="storePhone">เบอร์โทร</label>
+              <input id="storePhone" type="text" placeholder="เช่น 0899999999" />
+            </div>
+
+            <div class="field">
+              <label for="storeLine">ลิงก์ LINE</label>
+              <input id="storeLine" type="url" placeholder="https://line.me/..." />
+            </div>
+
+            <div class="field">
+              <label for="storeFacebook">ลิงก์ Facebook</label>
+              <input id="storeFacebook" type="url" placeholder="https://facebook.com/..." />
+            </div>
+
+            <div class="field">
+              <label for="storeMap">ลิงก์แผนที่ร้าน</label>
+              <input id="storeMap" type="url" placeholder="https://maps.google.com/..." />
+            </div>
+
+            <div class="field full">
+              <label for="contactDescInput">ข้อความแนะนำการติดต่อ</label>
+              <textarea id="contactDescInput" placeholder="เช่น สนใจรถคันไหน ติดต่อเข้ามาได้เลย นัดดูรถได้ทุกวัน"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-white" id="resetStoreBtn">รีเซ็ตค่าร้าน</button>
+            <button type="submit" class="btn btn-black">บันทึกข้อมูลร้าน</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section class="admin-section" id="adminSection">
+    <div class="container">
+      <div class="admin-card">
+        <div class="admin-head">
+          <div>
+            <h3>เพิ่มรถใหม่ / แก้ไขข้อมูลรถ</h3>
+            <p>
+              รองรับข้อมูลรถละเอียดขึ้น เช่น สถานะ 4 แบบ, ค่างวด, หลายรูปต่อคัน, ออปชัน, รายละเอียดสั้น,
+              และข้อมูลทั้งหมดจะถูกเก็บใน LocalStorage ของเบราว์เซอร์เครื่องที่ใช้อยู่
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-white" type="button" id="fillDemoFormBtn">ใส่ข้อมูลตัวอย่าง</button>
+            <button class="btn btn-white" type="button" id="clearFormBtn">ล้างฟอร์ม</button>
+          </div>
+        </div>
+
+        <form id="carForm">
+          <div class="admin-grid">
+            <div class="field">
+              <label for="brand">ยี่ห้อ</label>
+              <input id="brand" name="brand" type="text" placeholder="เช่น BMW, Toyota, Honda" required />
+            </div>
+
+            <div class="field">
+              <label for="model">รุ่น / ชื่อรถ</label>
+              <input id="model" name="model" type="text" placeholder="เช่น 530e Elite G30" required />
+            </div>
+
+            <div class="field">
+              <label for="year">ปีรถ</label>
+              <input id="year" name="year" type="number" placeholder="เช่น 2021" required />
+            </div>
+
+            <div class="field">
+              <label for="price">ราคา (บาท)</label>
+              <input id="price" name="price" type="number" placeholder="เช่น 899000" required />
+            </div>
+
+            <div class="field">
+              <label for="mileage">เลขไมล์</label>
+              <input id="mileage" name="mileage" type="text" placeholder="เช่น 89,xxx km" required />
+            </div>
+
+            <div class="field">
+              <label for="mileageNumber">เลขไมล์แบบตัวเลข (ใช้เรียง/วิเคราะห์)</label>
+              <input id="mileageNumber" name="mileageNumber" type="number" placeholder="เช่น 89000" />
+            </div>
+
+            <div class="field">
+              <label for="transmission">เกียร์</label>
+              <input id="transmission" name="transmission" type="text" placeholder="เช่น อัตโนมัติ 8 Speed" required />
+            </div>
+
+            <div class="field">
+              <label for="engine">เครื่องยนต์</label>
+              <input id="engine" name="engine" type="text" placeholder="เช่น 2.0 Plug-in Hybrid" required />
+            </div>
+
+            <div class="field">
+              <label for="fuel">เชื้อเพลิง</label>
+              <input id="fuel" name="fuel" type="text" placeholder="เช่น ดีเซล / เบนซิน / ไฮบริด" required />
+            </div>
+
+            <div class="field">
+              <label for="color">สีรถ</label>
+              <input id="color" name="color" type="text" placeholder="เช่น ดำ / ขาว / เทา" required />
+            </div>
+
+            <div class="field">
+              <label for="plate">ทะเบียน</label>
+              <input id="plate" name="plate" type="text" placeholder="เช่น กต 789 ชัยภูมิ" />
+            </div>
+
+            <div class="field">
+              <label for="monthly">ค่างวดโดยประมาณ</label>
+              <input id="monthly" name="monthly" type="text" placeholder="เช่น 14,xxx บาท / งวด" />
+            </div>
+
+            <div class="field">
+              <label for="status">สถานะรถ</label>
+              <select id="status" name="status">
+                <option value="available">ยังไม่ขาย</option>
+                <option value="sold">ขายแล้ว</option>
+                <option value="reserved">จองแล้ว</option>
+                <option value="new">เข้าใหม่</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="stockNo">รหัสสต๊อก / รหัสรถ</label>
+              <input id="stockNo" name="stockNo" type="text" placeholder="เช่น A-001" />
+            </div>
+
+            <div class="field full">
+              <label for="image">รูปหลัก (URL)</label>
+              <input id="image" name="image" type="url" placeholder="https://..." required />
+            </div>
+
+            <div class="field full">
+              <label for="gallery">รูปเพิ่มเติมหลายรูป (ใส่ URL ทีละบรรทัด)</label>
+              <textarea id="gallery" name="gallery" placeholder="https://...&#10;https://...&#10;https://..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="shortDesc">คำอธิบายสั้น / จุดขาย</label>
+              <textarea id="shortDesc" name="shortDesc" placeholder="เช่น รถสวยมือเดียว เข้าศูนย์ทุกระยะ สภาพพร้อมใช้งาน"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="features">ออปชัน / รายละเอียดเพิ่มเติม (ใส่ทีละบรรทัด)</label>
+              <textarea id="features" name="features" placeholder="Sunroof&#10;กล้อง 360&#10;Harman Kardon&#10;Adaptive Cruise Control"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-white hidden" type="button" id="cancelEditBtn">ยกเลิกการแก้ไข</button>
+            <button class="btn btn-white" type="button" id="duplicateDraftBtn">คัดลอกข้อมูลในฟอร์ม</button>
+            <button class="btn btn-black" type="submit" id="submitBtn">บันทึกรถคันนี้</button>
+          </div>
+
+          <p class="small-note">
+            หมายเหตุ:
+            ถ้าต้องการแก้ไขรถคันเดิม ให้กด “แก้ไข” ที่การ์ดรถหรือในตารางสต๊อกด้านล่าง
+            แล้วข้อมูลจะถูกโหลดกลับมาในฟอร์มนี้
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INVENTORY TABLE ================= -->
+  <section class="inventory-wrap" id="inventorySection">
+    <div class="container">
+      <div class="inventory-card">
+        <div class="inventory-head">
+          <div>
+            <h3>ตารางสต๊อกรถทั้งหมด</h3>
+            <p>
+              ใช้ดูรถทุกคันแบบตาราง เหมาะสำหรับเช็กสถานะ, ราคา, เลขไมล์ และกดจัดการรถได้รวดเร็ว
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-white" id="exportCSVBtn">Export CSV แบบตาราง</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รถ</th>
+                <th>ราคา</th>
+                <th>ปี</th>
+                <th>ไมล์</th>
+                <th>สถานะ</th>
+                <th>ทะเบียน</th>
+                <th>ค่างวด</th>
+                <th>รหัสสต๊อก</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <h3 style="margin-bottom:8px;">ต่อยอดจากโครงนี้ได้อีกหลายทาง</h3>
+          <p>
+            ถ้าจะทำเป็นเว็บร้านจริงขั้นถัดไป แนะนำให้เชื่อมฐานข้อมูล (Firebase / Supabase / PHP + MySQL),
+            ทำระบบล็อกอินแอดมิน, อัปโหลดรูปจริงขึ้น storage, ทำหน้าแยกรถแต่ละคัน, และเชื่อมฟอร์มลูกค้าสอบถาม
+          </p>
+        </div>
+        <button class="btn btn-white" id="scrollTopBtn">กลับขึ้นบน</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DETAIL MODAL ================= -->
+  <div class="modal" id="detailModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn">×</button>
+      <div class="modal-inner" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    /********************************************************************
+     * PREMIUM USED CAR SHOWROOM
+     * - Single-file used car website + admin mini system
+     * - LocalStorage based
+     * - Search / filter / sort / dashboard / settings / import-export
+     ********************************************************************/
+
+    const STORAGE_KEY_CARS = "usedCarPremium_cars_v2";
+    const STORAGE_KEY_STORE = "usedCarPremium_store_v2";
+
+    // ===== STORE DEFAULT =====
+    const defaultStore = {
+      storeName: "Used Car Premium Showroom",
+      storeLogoText: "UC",
+      storeTagline: "รถมือสองคุณภาพ พร้อมเช็คสถานะรถได้ทุกคัน",
+      heroTitle: "เต็นท์รถมือสองพรีเมียม\nลงรายละเอียดครบ เช็คสถานะรถได้ทุกคัน",
+      heroDesc: "ใช้เป็นเว็บขายรถมือสองของร้านได้เลย มีระบบแสดงรายการรถ, ค้นหา, กรอง, ดูรายละเอียด, เพิ่มรถ, แก้ไขรถ, ลบรถ, เช็คสถานะขาย, ป้ายเข้าใหม่/จองแล้ว/ขายแล้ว และเก็บข้อมูลในเครื่องอัตโนมัติ เหมาะสำหรับทำต่อเป็นเว็บไซต์ร้านจริงหรือใช้เป็นหลังบ้านเบื้องต้น",
+      phone: "0899999999",
+      line: "https://line.me/",
+      facebook: "https://facebook.com/",
+      map: "https://maps.google.com/",
+      contactDesc: "สนใจรถคันไหน ติดต่อเข้ามาได้เลย นัดดูรถได้ทุกวัน"
+    };
+
+    // ===== DEMO CARS =====
+    const demoCars = [
+      {
+        id: generateId(),
+        stockNo: "A-001",
+        brand: "BMW",
+        model: "530e Elite G30",
+        year: 2021,
+        price: 899000,
+        mileage: "89,xxx km",
+        mileageNumber: 89000,
+        transmission: "อัตโนมัติ",
+        engine: "2.0 Plug-in Hybrid",
+        fuel: "เบนซิน + ไฟฟ้า",
+        color: "ดำ",
+        plate: "กต 789 ชัยภูมิ",
+        monthly: "14,xxx บาท / งวด",
+        status: "available",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1600&auto=format&fit=crop",
+        gallery: [
+          "https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop"
+        ],
+        shortDesc: "รถสวยทรงหรู ขับดี ประหยัดขึ้นด้วยระบบ Plug-in Hybrid เหมาะทั้งใช้งานและขายต่อ",
+        features: [
+          "เบาะไฟฟ้าพร้อมเมมโมรี่",
+          "หน้าจอ iDrive",
+          "กล้องถอย + เซนเซอร์รอบคัน",
+          "ไฟหน้า LED",
+          "Keyless / Push Start"
+        ]
+      },
+      {
+        id: generateId(),
+        stockNo: "A-002",
+        brand: "Honda",
+        model: "CR-V 1.6 EL 4WD",
+        year: 2019,
+        price: 659000,
+        mileage: "11x,xxx km",
+        mileageNumber: 112000,
+        transmission: "อัตโนมัติ",
+        engine: "1.6 Diesel Turbo",
+        fuel: "ดีเซล",
+        color: "ดำ",
+        plate: "8กฬ 9585 กรุงเทพมหานคร",
+        monthly: "12,xxx บาท / งวด",
+        status: "sold",
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop",
+        gallery: [
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop"
+        ],
+        shortDesc: "ตัวท็อป 4WD ดีเซล ขับดี ประหยัด เหมาะกับครอบครัวและเดินทางไกล",
+        features: [
+          "เบาะไฟฟ้า",
+          "กล้อง LaneWatch",
+          "Push Start / Keyless",
+          "ระบบช่วยทรงตัว",
+          "จอสัมผัส + Bluetooth"
+        ]
+      },
+      {
+        id: generateId(),
+        stockNo: "A-003",
+        brand: "Mazda",
+        model: "CX-5 2.2 XDL",
+        year: 2020,
+        price: 739000,
+        mileage: "72,xxx km",
+        mileageNumber: 72000,
+        transmission: "อัตโนมัติ",
+        engine: "2.2 Diesel",
+        fuel: "ดีเซล",
+        color: "เทา",
+        plate: "กพ 2451 เชียงใหม่",
+        monthly: "13,xxx บาท / งวด",
+        status: "reserved",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop",
+        gallery: [
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1600&auto=format&fit=crop"
+        ],
+        shortDesc: "SUV ดีไซน์สวย ขับนุ่ม ภายในพรีเมียม ออปชันแน่น เหมาะทั้งใช้งานและครอบครัว",
+        features: [
+          "Sunroof",
+          "Bose Sound System",
+          "Adaptive Cruise Control",
+          "กล้อง 360 องศา",
+          "เบาะหนังไฟฟ้า"
+        ]
+      },
+      {
+        id: generateId(),
+        stockNo: "A-004",
+        brand: "Toyota",
+        model: "Fortuner 2.8 Legender",
+        year: 2022,
+        price: 1290000,
+        mileage: "39,xxx km",
+        mileageNumber: 39000,
+        transmission: "อัตโนมัติ",
+        engine: "2.8 GD Diesel",
+        fuel: "ดีเซล",
+        color: "ขาวมุก",
+        plate: "2ขพ 7788 กรุงเทพมหานคร",
+        monthly: "21,xxx บาท / งวด",
+        status: "new",
+        image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop",
+        gallery: [
+          "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop"
+        ],
+        shortDesc: "PPV ยอดนิยม สภาพสวย ออปชันแน่น ขับดี นั่งสบาย พร้อมใช้งาน",
+        features: [
+          "กล้อง 360",
+          "Adaptive Cruise Control",
+          "Apple CarPlay / Android Auto",
+          "เบาะไฟฟ้า",
+          "ประตูท้ายไฟฟ้า"
+        ]
+      }
+    ];
+
+    let cars = loadCars();
+    let store = loadStore();
+    let editingCarId = null;
+
+    // ===== DOM =====
+    const carGrid = document.getElementById("carGrid");
+    const emptyState = document.getElementById("emptyState");
+    const inventoryTableBody = document.getElementById("inventoryTableBody");
+
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const brandFilter = document.getElementById("brandFilter");
+    const priceSort = document.getElementById("priceSort");
+    const yearSort = document.getElementById("yearSort");
+    const mileageSort = document.getElementById("mileageSort");
+
+    const resultCount = document.getElementById("resultCount");
+    const lastUpdate = document.getElementById("lastUpdate");
+
+    const statTotal = document.getElementById("statTotal");
+    const statAvailable = document.getElementById("statAvailable");
+    const statSold = document.getElementById("statSold");
+    const statReserved = document.getElementById("statReserved");
+
+    const dashTotalValue = document.getElementById("dashTotalValue");
+    const dashAvgPrice = document.getElementById("dashAvgPrice");
+    const dashMaxPrice = document.getElementById("dashMaxPrice");
+    const dashMinPrice = document.getElementById("dashMinPrice");
+
+    const carForm = document.getElementById("carForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    const detailModal = document.getElementById("detailModal");
+    const modalContent = document.getElementById("modalContent");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    const storeForm = document.getElementById("storeForm");
+
+    // ===== INIT =====
+    init();
+
+    function init(){
+      bindStaticEvents();
+      fillStoreForm();
+      applyStoreSettings();
+      refreshAll();
+    }
+
+    // ===== STATIC EVENTS =====
+    function bindStaticEvents(){
+      document.getElementById("goCarsBtn").addEventListener("click", () => scrollToId("carsSection"));
+      document.getElementById("goAdminBtn").addEventListener("click", () => scrollToId("adminSection"));
+      document.getElementById("goInventoryBtn").addEventListener("click", () => scrollToId("inventorySection"));
+      document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+      document.getElementById("addCarQuickBtn").addEventListener("click", () => {
+        scrollToId("adminSection");
+        document.getElementById("brand").focus();
+      });
+
+      document.getElementById("clearFilterBtn").addEventListener("click", clearFilters);
+      document.getElementById("fillDemoFormBtn").addEventListener("click", fillDemoForm);
+      document.getElementById("clearFormBtn").addEventListener("click", clearCarForm);
+      document.getElementById("resetDemoBtn").addEventListener("click", resetToDemoData);
+      document.getElementById("exportBtn").addEventListener("click", exportCarsToJSON);
+      document.getElementById("exportCSVBtn").addEventListener("click", exportCarsToCSV);
+      document.getElementById("duplicateDraftBtn").addEventListener("click", duplicateDraftToNewCar);
+      document.getElementById("resetStoreBtn").addEventListener("click", resetStoreSettings);
+
+      document.getElementById("importFileInput").addEventListener("change", importCarsFromJSON);
+
+      [searchInput, statusFilter, brandFilter, priceSort, yearSort, mileageSort].forEach(el => {
+        el.addEventListener("input", renderCars);
+        el.addEventListener("change", renderCars);
+      });
+
+      carForm.addEventListener("submit", handleSubmitCarForm);
+      cancelEditBtn.addEventListener("click", cancelEdit);
+
+      storeForm.addEventListener("submit", handleStoreSubmit);
+
+      closeModalBtn.addEventListener("click", closeModal);
+      detailModal.addEventListener("click", (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    }
+
+    // ===== DATA LOAD / SAVE =====
+    function generateId(){
+      return "car_" + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
+    }
+
+    function loadCars(){
+      const raw = localStorage.getItem(STORAGE_KEY_CARS);
+      if(!raw){
+        localStorage.setItem(STORAGE_KEY_CARS, JSON.stringify(demoCars));
+        return [...demoCars];
+      }
+      try{
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...demoCars];
+      }catch(err){
+        console.error(err);
+        return [...demoCars];
+      }
+    }
+
+    function saveCars(){
+      localStorage.setItem(STORAGE_KEY_CARS, JSON.stringify(cars));
+      updateLastUpdate();
+    }
+
+    function loadStore(){
+      const raw = localStorage.getItem(STORAGE_KEY_STORE);
+      if(!raw){
+        localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(defaultStore));
+        return {...defaultStore};
+      }
+      try{
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? {...defaultStore, ...parsed} : {...defaultStore};
+      }catch(err){
+        console.error(err);
+        return {...defaultStore};
+      }
+    }
+
+    function saveStore(){
+      localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(store));
+    }
+
+    // ===== STORE SETTINGS =====
+    function fillStoreForm(){
+      setValue("storeName", store.storeName);
+      setValue("storeLogoText", store.storeLogoText);
+      setValue("storeTagline", store.storeTagline);
+      setValue("heroTitleInput", store.heroTitle);
+      setValue("heroDescInput", store.heroDesc);
+      setValue("storePhone", store.phone);
+      setValue("storeLine", store.line);
+      setValue("storeFacebook", store.facebook);
+      setValue("storeMap", store.map);
+      setValue("contactDescInput", store.contactDesc);
+    }
+
+    function applyStoreSettings(){
+      document.getElementById("brandLogo").textContent = store.storeLogoText || "UC";
+      document.getElementById("storeNameText").textContent = store.storeName || defaultStore.storeName;
+      document.getElementById("storeTaglineText").textContent = store.storeTagline || defaultStore.storeTagline;
+      document.getElementById("heroTitle").innerHTML = escapeHtml((store.heroTitle || defaultStore.heroTitle)).replace(/\n/g, "<br>");
+      document.getElementById("heroDesc").textContent = store.heroDesc || defaultStore.heroDesc;
+      document.getElementById("contactDesc").textContent = store.contactDesc || defaultStore.contactDesc;
+
+      const phone = store.phone || defaultStore.phone;
+      const line = store.line || defaultStore.line;
+      const facebook = store.facebook || defaultStore.facebook;
+      const map = store.map || defaultStore.map;
+
+      const phoneBtn = document.getElementById("contactPhoneBtn");
+      const lineBtn = document.getElementById("contactLineBtn");
+      const facebookBtn = document.getElementById("contactFacebookBtn");
+      const mapBtn = document.getElementById("contactMapBtn");
+
+      phoneBtn.href = "tel:" + phone.replace(/\s+/g, "");
+      phoneBtn.textContent = "โทร " + phone;
+      lineBtn.href = line;
+      facebookBtn.href = facebook;
+      mapBtn.href = map;
+    }
+
+    function handleStoreSubmit(e){
+      e.preventDefault();
+      store = {
+        storeName: getValue("storeName").trim() || defaultStore.storeName,
+        storeLogoText: getValue("storeLogoText").trim() || defaultStore.storeLogoText,
+        storeTagline: getValue("storeTagline").trim() || defaultStore.storeTagline,
+        heroTitle: getValue("heroTitleInput").trim() || defaultStore.heroTitle,
+        heroDesc: getValue("heroDescInput").trim() || defaultStore.heroDesc,
+        phone: getValue("storePhone").trim() || defaultStore.phone,
+        line: getValue("storeLine").trim() || defaultStore.line,
+        facebook: getValue("storeFacebook").trim() || defaultStore.facebook,
+        map: getValue("storeMap").trim() || defaultStore.map,
+        contactDesc: getValue("contactDescInput").trim() || defaultStore.contactDesc
+      };
+      saveStore();
+      applyStoreSettings();
+      alert("บันทึกข้อมูลร้านเรียบร้อยแล้ว");
+    }
+
+    function resetStoreSettings(){
+      const ok = confirm("ต้องการรีเซ็ตข้อมูลร้านกลับเป็นค่าเริ่มต้นใช่หรือไม่?");
+      if(!ok) return;
+      store = {...defaultStore};
+      saveStore();
+      fillStoreForm();
+      applyStoreSettings();
+      alert("รีเซ็ตข้อมูลร้านเรียบร้อยแล้ว");
+    }
+
+    // ===== REFRESH =====
+    function refreshAll(){
+      populateBrandFilter();
+      renderCars();
+      renderInventoryTable();
+      updateStats();
+      updateDashboard();
+      updateLastUpdate();
+    }
+
+    function updateLastUpdate(){
+      lastUpdate.textContent = "อัปเดตล่าสุด: " + new Date().toLocaleString("th-TH");
+    }
+
+    // ===== FILTER / SORT =====
+    function populateBrandFilter(){
+      const currentValue = brandFilter.value || "all";
+      const brands = [...new Set(cars.map(car => (car.brand || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, "th"));
+      brandFilter.innerHTML = `<option value="all">ทุกยี่ห้อ</option>`;
+      brands.forEach(brand => {
+        const option = document.createElement("option");
+        option.value = brand;
+        option.textContent = brand;
+        brandFilter.appendChild(option);
+      });
+
+      if([...brandFilter.options].some(opt => opt.value === currentValue)){
+        brandFilter.value = currentValue;
+      }else{
+        brandFilter.value = "all";
+      }
+    }
+
+    function getFilteredCars(){
+      let filtered = [...cars];
+
+      const search = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const brand = brandFilter.value;
+      const priceOrder = priceSort.value;
+      const yearOrder = yearSort.value;
+      const mileageOrder = mileageSort.value;
+
+      if(search){
+        filtered = filtered.filter(car => {
+          const haystack = [
+            car.stockNo,
+            car.brand,
+            car.model,
+            car.year,
+            car.price,
+            car.mileage,
+            car.mileageNumber,
+            car.transmission,
+            car.engine,
+            car.fuel,
+            car.color,
+            car.plate,
+            car.monthly,
+            car.status,
+            car.shortDesc,
+            ...(Array.isArray(car.features) ? car.features : [])
+          ].join(" ").toLowerCase();
+
+          return haystack.includes(search);
+        });
+      }
+
+      if(status !== "all"){
+        filtered = filtered.filter(car => car.status === status);
+      }
+
+      if(brand !== "all"){
+        filtered = filtered.filter(car => car.brand === brand);
+      }
+
+      if(priceOrder === "asc"){
+        filtered.sort((a,b) => Number(a.price||0) - Number(b.price||0));
+      }else if(priceOrder === "desc"){
+        filtered.sort((a,b) => Number(b.price||0) - Number(a.price||0));
+      }
+
+      if(yearOrder === "asc"){
+        filtered.sort((a,b) => Number(a.year||0) - Number(b.year||0));
+      }else if(yearOrder === "desc"){
+        filtered.sort((a,b) => Number(b.year||0) - Number(a.year||0));
+      }
+
+      if(mileageOrder === "asc"){
+        filtered.sort((a,b) => Number(a.mileageNumber||999999999) - Number(b.mileageNumber||999999999));
+      }else if(mileageOrder === "desc"){
+        filtered.sort((a,b) => Number(b.mileageNumber||0) - Number(a.mileageNumber||0));
+      }
+
+      return filtered;
+    }
+
+    // ===== RENDER CARS =====
+    function renderCars(){
+      const filtered = getFilteredCars();
+      carGrid.innerHTML = "";
+      resultCount.textContent = `พบรถ ${filtered.length} คัน`;
+
+      if(!filtered.length){
+        emptyState.classList.add("show");
+      }else{
+        emptyState.classList.remove("show");
+      }
+
+      filtered.forEach(car => {
+        const card = document.createElement("article");
+        card.className = "car-card";
+
+        const statusInfo = getStatusInfo(car.status);
+
+        card.innerHTML = `
+          <div class="car-media">
+            <img src="${escapeHtml(car.image)}" alt="${escapeHtml(car.brand + ' ' + car.model)}" />
+            <div class="tag-row">
+              <div class="tag">${escapeHtml(car.brand)} ${car.stockNo ? `• ${escapeHtml(car.stockNo)}` : ""}</div>
+              <div class="tag tag-status ${statusInfo.className}">${statusInfo.text}</div>
+            </div>
+          </div>
+
+          <div class="car-body">
+            <div class="car-title-wrap">
+              <div>
+                <div class="car-title">${escapeHtml(car.brand)} ${escapeHtml(car.model)}</div>
+                <div class="car-sub">${escapeHtml(car.shortDesc || "รถมือสองสภาพดี พร้อมรายละเอียดครบ")}</div>
+              </div>
+              <div class="car-price">${formatPrice(car.price)}</div>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec">
+                <div class="k">ปีรถ</div>
+                <div class="v">${escapeHtml(String(car.year || "-"))}</div>
+              </div>
+              <div class="spec">
+                <div class="k">เลขไมล์</div>
+                <div class="v">${escapeHtml(car.mileage || "-")}</div>
+              </div>
+              <div class="spec">
+                <div class="k">เกียร์</div>
+                <div class="v">${escapeHtml(car.transmission || "-")}</div>
+              </div>
+              <div class="spec">
+                <div class="k">เชื้อเพลิง</div>
+                <div class="v">${escapeHtml(car.fuel || "-")}</div>
+              </div>
+              <div class="spec">
+                <div class="k">สีรถ</div>
+                <div class="v">${escapeHtml(car.color || "-")}</div>
+              </div>
+              <div class="spec">
+                <div class="k">ค่างวด</div>
+                <div class="v">${escapeHtml(car.monthly || "-")}</div>
+              </div>
+            </div>
+
+            <div class="feature-list">
+              <h4>ออปชันเด่น</h4>
+              <ul>${renderFeaturePreview(car.features)}</ul>
+            </div>
+
+            <div class="status-panel" id="status-panel-${car.id}">
+              กดปุ่มเพื่อเช็คสถานะรถ
+            </div>
+
+            <div class="car-actions">
+              <button class="btn btn-black" data-action="check-status" data-id="${car.id}">เช็คสถานะรถ</button>
+              <button class="btn btn-white" data-action="view-detail" data-id="${car.id}">ดูรายละเอียด</button>
+              <button class="btn btn-white" data-action="toggle-status" data-id="${car.id}">สลับสถานะ</button>
+              <button class="btn btn-white" data-action="edit-car" data-id="${car.id}">แก้ไข</button>
+              <button class="btn btn-white" data-action="duplicate-car" data-id="${car.id}">คัดลอก</button>
+              <button class="btn btn-danger" data-action="delete-car" data-id="${car.id}">ลบ</button>
+            </div>
+          </div>
+        `;
+
+        carGrid.appendChild(card);
+      });
+
+      bindCardEvents();
+    }
+
+    function bindCardEvents(){
+      document.querySelectorAll("[data-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          if(action === "check-status") checkStatus(id);
+          else if(action === "view-detail") openDetailModal(id);
+          else if(action === "toggle-status") toggleStatus(id);
+          else if(action === "edit-car") editCar(id);
+          else if(action === "duplicate-car") duplicateCar(id);
+          else if(action === "delete-car") deleteCar(id);
+        });
+      });
+    }
+
+    function getStatusInfo(status){
+      switch(status){
+        case "sold":
+          return { text:"ขายแล้ว", className:"sold" };
+        case "reserved":
+          return { text:"จองแล้ว", className:"reserved" };
+        case "new":
+          return { text:"เข้าใหม่", className:"new" };
+        default:
+          return { text:"ยังไม่ขาย", className:"available" };
+      }
+    }
+
+    function checkStatus(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+      const panel = document.getElementById("status-panel-" + id);
+      if(!panel) return;
+
+      const statusInfo = getStatusInfo(car.status);
+      panel.className = "status-panel " + statusInfo.className;
+      panel.textContent = statusInfo.text;
+    }
+
+    function toggleStatus(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+
+      const order = ["available", "reserved", "sold", "new"];
+      const currentIndex = order.indexOf(car.status);
+      car.status = order[(currentIndex + 1) % order.length];
+
+      saveCars();
+      refreshAll();
+    }
+
+    // ===== DETAIL MODAL =====
+    function openDetailModal(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+
+      const statusInfo = getStatusInfo(car.status);
+      const gallery = Array.isArray(car.gallery) && car.gallery.length ? car.gallery : [car.image];
+      const thumbsHtml = gallery.map((img, idx) => `
+        <button class="gallery-thumb ${idx === 0 ? "active" : ""}" data-gallery-index="${idx}" type="button">
+          <img src="${escapeHtml(img)}" alt="gallery ${idx+1}" />
+        </button>
+      `).join("");
+
+      modalContent.innerHTML = `
+        <div class="modal-grid">
+          <div class="gallery">
+            <div class="gallery-main">
+              <img id="modalMainImage" src="${escapeHtml(gallery[0])}" alt="${escapeHtml(car.brand + ' ' + car.model)}" />
+            </div>
+            <div class="gallery-thumbs" id="galleryThumbs">
+              ${thumbsHtml}
+            </div>
+          </div>
+
+          <div class="modal-side">
+            <div>
+              <div class="tag tag-status ${statusInfo.className}" style="display:inline-flex;margin-bottom:10px;">
+                ${statusInfo.text}
+              </div>
+              <div class="modal-title">${escapeHtml(car.brand)} ${escapeHtml(car.model)}</div>
+              <div class="modal-price">${formatPrice(car.price)}</div>
+            </div>
+
+            <p class="modal-desc">${escapeHtml(car.shortDesc || "ไม่มีคำอธิบายเพิ่มเติม")}</p>
+
+            <div class="modal-specs">
+              ${renderModalSpec("รหัสสต๊อก", car.stockNo || "-")}
+              ${renderModalSpec("ปีรถ", car.year || "-")}
+              ${renderModalSpec("เลขไมล์", car.mileage || "-")}
+              ${renderModalSpec("เกียร์", car.transmission || "-")}
+              ${renderModalSpec("เครื่องยนต์", car.engine || "-")}
+              ${renderModalSpec("เชื้อเพลิง", car.fuel || "-")}
+              ${renderModalSpec("สีรถ", car.color || "-")}
+              ${renderModalSpec("ทะเบียน", car.plate || "-")}
+              ${renderModalSpec("ค่างวด", car.monthly || "-")}
+            </div>
+
+            <div class="modal-features">
+              <h4>ออปชัน / รายละเอียดเพิ่มเติม</h4>
+              <ul>
+                ${
+                  Array.isArray(car.features) && car.features.length
+                    ? car.features.map(item => `<li>${escapeHtml(item)}</li>`).join("")
+                    : "<li>ไม่มีข้อมูลเพิ่มเติม</li>"
+                }
+              </ul>
+            </div>
+
+            <div class="modal-footer">
+              <button class="btn btn-black" onclick="window.modalCheckStatus('${car.id}')">เช็คสถานะรถ</button>
+              <button class="btn btn-white" onclick="window.modalToggleStatus('${car.id}')">สลับสถานะ</button>
+              <button class="btn btn-white" onclick="window.modalEditCar('${car.id}')">แก้ไข</button>
+              <a class="btn btn-white" href="${document.getElementById('contactPhoneBtn').href}">โทรสอบถาม</a>
+              <a class="btn btn-white" href="${document.getElementById('contactLineBtn').href}" target="_blank">LINE</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      detailModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+
+      const thumbs = modalContent.querySelectorAll(".gallery-thumb");
+      const mainImg = document.getElementById("modalMainImage");
+      thumbs.forEach((thumb, idx) => {
+        thumb.addEventListener("click", () => {
+          thumbs.forEach(t => t.classList.remove("active"));
+          thumb.classList.add("active");
+          mainImg.src = gallery[idx];
+        });
+      });
+    }
+
+    function closeModal(){
+      detailModal.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    window.modalCheckStatus = function(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+      alert("สถานะรถคันนี้: " + getStatusInfo(car.status).text);
+    }
+
+    window.modalToggleStatus = function(id){
+      toggleStatus(id);
+      closeModal();
+      openDetailModal(id);
+    }
+
+    window.modalEditCar = function(id){
+      closeModal();
+      editCar(id);
+    }
+
+    function renderModalSpec(key, value){
+      return `
+        <div class="spec">
+          <div class="k">${escapeHtml(String(key))}</div>
+          <div class="v">${escapeHtml(String(value ?? "-"))}</div>
+        </div>
+      `;
+    }
+
+    // ===== CRUD =====
+    function handleSubmitCarForm(e){
+      e.preventDefault();
+
+      const formData = new FormData(carForm);
+      const payload = {
+        stockNo: (formData.get("stockNo") || "").trim(),
+        brand: (formData.get("brand") || "").trim(),
+        model: (formData.get("model") || "").trim(),
+        year: Number(formData.get("year") || 0),
+        price: Number(formData.get("price") || 0),
+        mileage: (formData.get("mileage") || "").trim(),
+        mileageNumber: Number(formData.get("mileageNumber") || 0),
+        transmission: (formData.get("transmission") || "").trim(),
+        engine: (formData.get("engine") || "").trim(),
+        fuel: (formData.get("fuel") || "").trim(),
+        color: (formData.get("color") || "").trim(),
+        plate: (formData.get("plate") || "").trim(),
+        monthly: (formData.get("monthly") || "").trim(),
+        status: (formData.get("status") || "available").trim(),
+        image: (formData.get("image") || "").trim(),
+        gallery: normalizeGallery((formData.get("gallery") || "").split("\n").map(s => s.trim()).filter(Boolean), (formData.get("image") || "").trim()),
+        shortDesc: (formData.get("shortDesc") || "").trim(),
+        features: (formData.get("features") || "").split("\n").map(s => s.trim()).filter(Boolean)
+      };
+
+      if(!payload.brand || !payload.model || !payload.year || !payload.price || !payload.image){
+        alert("กรุณากรอกข้อมูลสำคัญให้ครบ: ยี่ห้อ รุ่น ปี ราคา และรูปหลัก");
+        return;
+      }
+
+      if(editingCarId){
+        const idx = cars.findIndex(c => c.id === editingCarId);
+        if(idx !== -1){
+          cars[idx] = {
+            ...cars[idx],
+            ...payload
+          };
+        }
+        alert("แก้ไขข้อมูลรถเรียบร้อยแล้ว");
+      }else{
+        cars.unshift({
+          id: generateId(),
+          ...payload
+        });
+        alert("เพิ่มรถใหม่เรียบร้อยแล้ว");
+      }
+
+      saveCars();
+      refreshAll();
+      cancelEdit();
+    }
+
+    function editCar(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+
+      editingCarId = id;
+      submitBtn.textContent = "บันทึกการแก้ไข";
+      cancelEditBtn.classList.remove("hidden");
+
+      setValue("stockNo", car.stockNo || "");
+      setValue("brand", car.brand || "");
+      setValue("model", car.model || "");
+      setValue("year", car.year || "");
+      setValue("price", car.price || "");
+      setValue("mileage", car.mileage || "");
+      setValue("mileageNumber", car.mileageNumber || "");
+      setValue("transmission", car.transmission || "");
+      setValue("engine", car.engine || "");
+      setValue("fuel", car.fuel || "");
+      setValue("color", car.color || "");
+      setValue("plate", car.plate || "");
+      setValue("monthly", car.monthly || "");
+      setValue("status", car.status || "available");
+      setValue("image", car.image || "");
+      setValue("gallery", Array.isArray(car.gallery) ? car.gallery.join("\n") : "");
+      setValue("shortDesc", car.shortDesc || "");
+      setValue("features", Array.isArray(car.features) ? car.features.join("\n") : "");
+
+      scrollToId("adminSection");
+    }
+
+    function cancelEdit(){
+      editingCarId = null;
+      submitBtn.textContent = "บันทึกรถคันนี้";
+      cancelEditBtn.classList.add("hidden");
+      clearCarForm();
+    }
+
+    function clearCarForm(){
+      carForm.reset();
+    }
+
+    function deleteCar(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+
+      const ok = confirm(`ต้องการลบรถ "${car.brand} ${car.model}" ใช่หรือไม่?`);
+      if(!ok) return;
+
+      cars = cars.filter(c => c.id !== id);
+      saveCars();
+      refreshAll();
+
+      if(editingCarId === id){
+        cancelEdit();
+      }
+    }
+
+    function duplicateCar(id){
+      const car = cars.find(c => c.id === id);
+      if(!car) return;
+
+      const copied = {
+        ...car,
+        id: generateId(),
+        stockNo: car.stockNo ? car.stockNo + "-COPY" : "",
+        model: car.model + " (คัดลอก)"
+      };
+
+      cars.unshift(copied);
+      saveCars();
+      refreshAll();
+      alert("คัดลอกรถเรียบร้อยแล้ว");
+    }
+
+    function duplicateDraftToNewCar(){
+      const brand = getValue("brand").trim();
+      const model = getValue("model").trim();
+      const image = getValue("image").trim();
+      const year = Number(getValue("year") || 0);
+      const price = Number(getValue("price") || 0);
+
+      if(!brand || !model || !image || !year || !price){
+        alert("ถ้าจะคัดลอกข้อมูลในฟอร์มเป็นรถใหม่ กรุณากรอกข้อมูลหลักให้ครบก่อน");
+        return;
+      }
+
+      const payload = {
+        id: generateId(),
+        stockNo: getValue("stockNo").trim() ? getValue("stockNo").trim() + "-COPY" : "",
+        brand,
+        model: model + " (คัดลอกจากฟอร์ม)",
+        year,
+        price,
+        mileage: getValue("mileage").trim(),
+        mileageNumber: Number(getValue("mileageNumber") || 0),
+        transmission: getValue("transmission").trim(),
+        engine: getValue("engine").trim(),
+        fuel: getValue("fuel").trim(),
+        color: getValue("color").trim(),
+        plate: getValue("plate").trim(),
+        monthly: getValue("monthly").trim(),
+        status: getValue("status") || "available",
+        image,
+        gallery: normalizeGallery(getValue("gallery").split("\n").map(s => s.trim()).filter(Boolean), image),
+        shortDesc: getValue("shortDesc").trim(),
+        features: getValue("features").split("\n").map(s => s.trim()).filter(Boolean)
+      };
+
+      cars.unshift(payload);
+      saveCars();
+      refreshAll();
+      alert("คัดลอกข้อมูลในฟอร์มเป็นรถใหม่เรียบร้อยแล้ว");
+    }
+
+    // ===== TABLE =====
+    function renderInventoryTable(){
+      inventoryTableBody.innerHTML = "";
+
+      if(!cars.length){
+        inventoryTableBody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#777;">ยังไม่มีข้อมูลรถในระบบ</td></tr>`;
+        return;
+      }
+
+      cars.forEach(car => {
+        const statusInfo = getStatusInfo(car.status);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="table-car">
+              <img src="${escapeHtml(car.image)}" alt="${escapeHtml(car.brand + ' ' + car.model)}" />
+              <div>
+                <div style="font-weight:900;">${escapeHtml(car.brand)} ${escapeHtml(car.model)}</div>
+                <div style="color:#777;margin-top:4px;">${escapeHtml(car.color || "-")} • ${escapeHtml(car.engine || "-")}</div>
+              </div>
+            </div>
+          </td>
+          <td>${formatPrice(car.price)}</td>
+          <td>${escapeHtml(String(car.year || "-"))}</td>
+          <td>${escapeHtml(car.mileage || "-")}</td>
+          <td><span class="tag tag-status ${statusInfo.className}" style="box-shadow:none;">${statusInfo.text}</span></td>
+          <td>${escapeHtml(car.plate || "-")}</td>
+          <td>${escapeHtml(car.monthly || "-")}</td>
+          <td>${escapeHtml(car.stockNo || "-")}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-soft" onclick="tableViewCar('${car.id}')">ดู</button>
+              <button class="btn btn-soft" onclick="tableEditCar('${car.id}')">แก้ไข</button>
+              <button class="btn btn-soft" onclick="tableToggleCar('${car.id}')">สลับสถานะ</button>
+            </div>
+          </td>
+        `;
+        inventoryTableBody.appendChild(tr);
+      });
+    }
+
+    window.tableViewCar = function(id){ openDetailModal(id); }
+    window.tableEditCar = function(id){ editCar(id); }
+    window.tableToggleCar = function(id){ toggleStatus(id); }
+
+    // ===== STATS / DASHBOARD =====
+    function updateStats(){
+      const total = cars.length;
+      const available = cars.filter(c => c.status === "available").length;
+      const sold = cars.filter(c => c.status === "sold").length;
+      const reservedOrNew = cars.filter(c => c.status === "reserved" || c.status === "new").length;
+
+      statTotal.textContent = total;
+      statAvailable.textContent = available;
+      statSold.textContent = sold;
+      statReserved.textContent = reservedOrNew;
+    }
+
+    function updateDashboard(){
+      if(!cars.length){
+        dashTotalValue.textContent = "0 บาท";
+        dashAvgPrice.textContent = "0 บาท";
+        dashMaxPrice.textContent = "0 บาท";
+        dashMinPrice.textContent = "0 บาท";
+        return;
+      }
+
+      const prices = cars.map(c => Number(c.price || 0)).filter(n => !isNaN(n));
+      const total = prices.reduce((sum, n) => sum + n, 0);
+      const avg = total / prices.length;
+      const max = Math.max(...prices);
+      const min = Math.min(...prices);
+
+      dashTotalValue.textContent = formatPrice(total);
+      dashAvgPrice.textContent = formatPrice(Math.round(avg));
+      dashMaxPrice.textContent = formatPrice(max);
+      dashMinPrice.textContent = formatPrice(min);
+    }
+
+    // ===== IMPORT / EXPORT =====
+    function exportCarsToJSON(){
+      const dataStr = JSON.stringify(cars, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "used-car-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importCarsFromJSON(e){
+      const file = e.target.files[0];
+      if(!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try{
+          const parsed = JSON.parse(event.target.result);
+          if(!Array.isArray(parsed)){
+            alert("ไฟล์ JSON ต้องเป็น array ของรถ");
+            return;
+          }
+
+          cars = parsed.map(item => ({
+            id: item.id || generateId(),
+            stockNo: item.stockNo || "",
+            brand: item.brand || "",
+            model: item.model || "",
+            year: Number(item.year || 0),
+            price: Number(item.price || 0),
+            mileage: item.mileage || "",
+            mileageNumber: Number(item.mileageNumber || 0),
+            transmission: item.transmission || "",
+            engine: item.engine || "",
+            fuel: item.fuel || "",
+            color: item.color || "",
+            plate: item.plate || "",
+            monthly: item.monthly || "",
+            status: item.status || "available",
+            image: item.image || "",
+            gallery: Array.isArray(item.gallery) ? item.gallery : [item.image].filter(Boolean),
+            shortDesc: item.shortDesc || "",
+            features: Array.isArray(item.features) ? item.features : []
+          }));
+
+          saveCars();
+          refreshAll();
+          alert("นำเข้าข้อมูลรถเรียบร้อยแล้ว");
+        }catch(err){
+          console.error(err);
+          alert("อ่านไฟล์ JSON ไม่สำเร็จ");
+        }finally{
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCarsToCSV(){
+      if(!cars.length){
+        alert("ยังไม่มีข้อมูลรถให้ export");
+        return;
+      }
+
+      const headers = [
+        "stockNo","brand","model","year","price","mileage","mileageNumber","transmission","engine","fuel","color","plate","monthly","status","image","shortDesc","features"
+      ];
+
+      const rows = cars.map(car => headers.map(key => {
+        let value = car[key];
+        if(Array.isArray(value)) value = value.join(" | ");
+        value = String(value ?? "").replace(/"/g, '""');
+        return `"${value}"`;
+      }).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "used-car-inventory.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetToDemoData(){
+      const ok = confirm("ต้องการโหลดข้อมูลตัวอย่างใหม่ใช่หรือไม่? ข้อมูลรถที่เพิ่มเองจะถูกแทนที่");
+      if(!ok) return;
+      cars = [...demoCars];
+      saveCars();
+      cancelEdit();
+      refreshAll();
+      alert("โหลดข้อมูลตัวอย่างเรียบร้อยแล้ว");
+    }
+
+    // ===== HELPERS =====
+    function normalizeGallery(galleryArr, mainImage){
+      const clean = galleryArr.filter(Boolean);
+      if(mainImage && !clean.includes(mainImage)) clean.unshift(mainImage);
+      return clean.length ? clean : [mainImage].filter(Boolean);
+    }
+
+    function renderFeaturePreview(features){
+      if(!Array.isArray(features) || !features.length){
+        return "<li>ไม่มีข้อมูลออปชันเพิ่มเติม</li>";
+      }
+      return features.slice(0,4).map(item => `<li>${escapeHtml(item)}</li>`).join("");
+    }
+
+    function formatPrice(price){
+      return Number(price || 0).toLocaleString("th-TH") + " บาท";
+    }
+
+    function clearFilters(){
+      searchInput.value = "";
+      statusFilter.value = "all";
+      brandFilter.value = "all";
+      priceSort.value = "default";
+      yearSort.value = "default";
+      mileageSort.value = "default";
+      renderCars();
+    }
+
+    function fillDemoForm(){
+      setValue("stockNo", "B-100");
+      setValue("brand", "BMW");
+      setValue("model", "520d M Sport G30");
+      setValue("year", "2022");
+      setValue("price", "1290000");
+      setValue("mileage", "13x,xxx km");
+      setValue("mileageNumber", "130000");
+      setValue("transmission", "อัตโนมัติ 8 Speed");
+      setValue("engine", "2.0 Diesel TwinPower Turbo");
+      setValue("fuel", "ดีเซล");
+      setValue("color", "ขาว");
+      setValue("plate", "9กฬ 9999 กรุงเทพมหานคร");
+      setValue("monthly", "21,xxx บาท / งวด");
+      setValue("status", "new");
+      setValue("image", "https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1600&auto=format&fit=crop");
+      setValue("gallery", [
+        "https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop"
+      ].join("\n"));
+      setValue("shortDesc", "รถมือเดียวป้ายแดง สภาพสวย เลขไมล์น้อย พร้อมใช้งาน ออปชันครบ");
+      setValue("features", [
+        "ตัวท็อป M Sport",
+        "Harman Kardon",
+        "Adaptive Cruise Control",
+        "กล้องรอบคัน",
+        "เบาะไฟฟ้าเมมโมรี่"
+      ].join("\n"));
+    }
+
+    function scrollToId(id){
+      document.getElementById(id)?.scrollIntoView({ behavior:"smooth" });
+    }
+
+    function setValue(id, value){
+      const el = document.getElementById(id);
+      if(el) el.value = value;
+    }
+
+    function getValue(id){
+      return document.getElementById(id)?.value || "";
+    }
+
+    function escapeHtml(value){
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
